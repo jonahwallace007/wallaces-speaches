@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallace's Speaches — Royal Open Oratory & Chronicles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cinzel Decorative, Lora, and Amiri (for graceful Arabic serif support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            DEFAULT: '#4A0E17',
+                            deep: '#2C0A12',
+                            light: '#6B1623',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            antique: '#C5A059',
+                            pale: '#E8D399',
+                            dark: '#8C6D23',
+                        },
+                        parchment: {
+                            DEFAULT: '#F9F4E8',
+                            warm: '#EFE6D5',
+                            aged: '#E4D6BC',
+                        },
+                        espresso: {
+                            DEFAULT: '#1E1410',
+                            muted: '#4A3931',
+                        }
+                    },
+                    fontFamily: {
+                        royal: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', '"Amiri"', 'serif'],
+                        body: ['"Lora"', '"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Victorian Royal Styling & Textures */
+        body {
+            background-color: #2C0A12;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(107, 22, 35, 0.45) 0%, rgba(44, 10, 18, 0.95) 75%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.03) 0px, rgba(212, 175, 55, 0.03) 2px, transparent 2px, transparent 10px);
+            color: #1E1410;
+            font-family: 'Lora', 'Amiri', serif;
+            overflow-x: hidden;
+        }
+
+        /* Parchment subtle grain & vignette */
+        .parchment-sheet {
+            background-color: #F9F4E8;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(249, 244, 232, 0.9) 55%, rgba(228, 214, 188, 0.65) 100%);
+            box-shadow: 
+                0 12px 35px -5px rgba(15, 3, 6, 0.6),
+                inset 0 0 24px rgba(197, 160, 89, 0.22);
+        }
+
+        /* Ornate Victorian Double Border */
+        .victorian-frame {
+            position: relative;
+            border: 2px solid #C5A059;
+            outline: 1px solid rgba(212, 175, 55, 0.45);
+            outline-offset: -7px;
+        }
+
+        /* Corner Filigree Accents */
+        .corner-ornament {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            color: #C5A059;
+            opacity: 0.85;
+        }
+
+        /* Victorian Drop Cap for LTR Speeches */
+        .drop-cap-text[dir="ltr"]::first-letter,
+        .drop-cap-text:not([dir="rtl"])::first-letter {
+            float: left;
+            font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+            font-size: 3.6rem;
+            line-height: 0.82;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-bottom: 2px;
+            color: #4A0E17;
+            text-shadow: 1px 1px 0px #D4AF37;
+            font-weight: 700;
+        }
+
+        /* Rich Text Editor Placeholder & Styling */
+        [contenteditable="true"]:empty:before {
+            content: attr(data-placeholder);
+            color: #8C7A6B;
+            font-style: italic;
+            pointer-events: none;
+            display: block;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: none;
+        }
+
+        /* Royal Wax Seal Button Effect */
+        .wax-seal-btn {
+            background: radial-gradient(circle at 35% 35%, #7A1927 0%, #4A0E17 65%, #2C0A12 100%);
+            box-shadow: 
+                0 4px 12px rgba(28, 5, 9, 0.5),
+                inset 0 1px 2px rgba(232, 211, 153, 0.45),
+                inset 0 -2px 4px rgba(20, 4, 7, 0.7);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wax-seal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 18px rgba(212, 175, 55, 0.28),
+                inset 0 1px 3px rgba(232, 211, 153, 0.65);
+        }
+
+        .wax-seal-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2C0A12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C6D23;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Smooth Fade In */
+        @keyframes scrollUnfurl {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .unfurl-card {
+            animation: scrollUnfurl 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-gold-pale">
+
+    <!-- Royal Top Ribbon -->
+    <div class="bg-burgundy-deep border-b border-gold/30 text-gold-pale/80 text-xs py-1.5 px-4 text-center tracking-widest uppercase font-display">
+        <span>Est. Anno Domini • Open Royal Dispatch &amp; Public Oratory Chamber</span>
+    </div>
+
+    <!-- Majestic Victorian Header -->
+    <header class="relative bg-gradient-to-b from-burgundy via-burgundy-deep to-burgundy-deep border-b-2 border-gold/60 shadow-2xl pt-8 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-3 mb-3 text-gold">
+                <span class="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+                <svg class="w-9 h-9 text-gold drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 46L14 22L26 34L32 14L38 34L50 22L56 46H8Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M10 52H54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="32" cy="10" r="2.5" fill="currentColor"/>
+                    <circle cx="13" cy="18" r="2" fill="currentColor"/>
+                    <circle cx="51" cy="18" r="2" fill="currentColor"/>
+                </svg>
+                <span class="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <h1 class="font-royal text-3xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-gold-pale via-gold to-gold-antique tracking-wide drop-shadow-sm py-1">
+                Wallace's Speaches
+            </h1>
+
+            <p class="mt-3 max-w-2xl mx-auto text-parchment-warm/90 font-body italic text-base sm:text-lg">
+                “Where sovereign thoughts, bold proclamations, and enduring chronicles are inscribed upon the public scroll.”
+            </p>
+
+            <div class="mt-6 flex items-center justify-center gap-4 text-gold/70">
+                <div class="h-px w-20 sm:w-40 bg-gradient-to-r from-transparent via-gold/60 to-gold"></div>
+                <span class="text-sm tracking-[0.3em] uppercase font-display text-gold">✦ ❖ ✦</span>
+                <div class="h-px w-20 sm:w-40 bg-gradient-to-l from-transparent via-gold/60 to-gold"></div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button id="scrollToComposerBtn" class="px-5 py-2.5 rounded-lg bg-gold text-burgundy-deep font-display font-bold text-sm tracking-wider uppercase shadow-lg hover:bg-gold-pale transition flex items-center gap-2">
+                    <i data-lucide="feather" class="w-4 h-4"></i>
+                    <span>Inscribe a New Speech</span>
+                </button>
+                <div class="px-4 py-2 rounded-lg bg-burgundy-deep/80 border border-gold/30 text-parchment-warm text-xs sm:text-sm flex items-center gap-2">
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="archiveStatusText">Connecting to Royal Cloud...</span>
+                </div>
+                <button id="openCloudConfigBtn" type="button" class="px-4 py-2 rounded-lg bg-burgundy-light/90 hover:bg-burgundy text-gold-pale border border-gold/50 font-display font-semibold text-xs sm:text-sm tracking-wider uppercase shadow transition flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="cloud-cog" class="w-4 h-4 text-gold"></i>
+                    <span>Cloud Sync Setup</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+        <!-- Royal Cloud Sync Banner -->
+        <div id="cloudSyncBanner" class="parchment-sheet victorian-frame rounded-xl p-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-burgundy text-gold flex items-center justify-center border border-gold shrink-0 mt-0.5 sm:mt-0">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 id="bannerTitle" class="font-display text-sm sm:text-base font-bold text-burgundy">
+                        Global Royal Archive — Live Sync Active
+                    </h2>
+                    <p id="bannerDescription" class="font-body text-xs sm:text-sm text-espresso-muted">
+                        Speeches are synchronized in real time across devices and visitors through Firebase Firestore.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5 w-full md:w-auto justify-end">
+                <button id="bannerConfigBtn" type="button" class="wax-seal-btn px-4 py-2 rounded-lg text-gold-pale border border-gold/50 font-display text-xs uppercase tracking-wider font-bold flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-gold"></i>
+                    <span id="bannerConfigBtnLabel">Sync Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION 1: OPEN ROYAL SCRIPTORIUM (COMPOSER) -->
+        <section id="composerSection" aria-labelledby="composer-heading" class="parchment-sheet victorian-frame rounded-xl p-5 sm:p-8 md:p-10 shadow-2xl">
+            <svg class="corner-ornament top-2 left-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V2h10M2 2l7 7"/></svg>
+            <svg class="corner-ornament top-2 right-2 rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V2h10M2 2l7 7"/></svg>
+            <svg class="corner-ornament bottom-2 left-2 -rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V2h10M2 2l7 7"/></svg>
+            <svg class="corner-ornament bottom-2 right-2 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V2h10M2 2l7 7"/></svg>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold-antique/40 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-display uppercase tracking-[0.2em] text-burgundy font-bold">The Open Desk</span>
+                    <h2 id="composer-heading" class="font-display text-2xl sm:text-3xl font-bold text-espresso flex items-center gap-2.5">
+                        <i data-lucide="scroll-text" class="w-6 h-6 text-burgundy"></i>
+                        <span id="composerFormTitle">Compose &amp; Publish Your Speech</span>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="cancelEditBtn" class="hidden px-3 py-1.5 rounded-lg border border-burgundy/40 text-burgundy text-xs font-display font-semibold hover:bg-burgundy/10 transition">
+                        Cancel Edit
+                    </button>
+                    <button type="button" id="clearDraftBtn" class="px-3 py-1.5 rounded-lg border border-espresso/20 text-espresso-muted text-xs font-display hover:bg-parchment-warm transition flex items-center gap-1.5" title="Clear parchment">
+                        <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                        <span>Clear Parchment</span>
+                    </button>
+                </div>
+            </div>
+
+            <form id="speechForm" class="space-y-5">
+                <input type="hidden" id="editingSpeechId" value="">
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="lg:col-span-2">
+                        <label for="speechTitle" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                            Title of the Speech or Proclamation *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="speechTitle" 
+                            dir="auto"
+                            required
+                            placeholder="e.g., On the Dawn of New Horizons — or write in any language..."
+                            class="w-full px-4 py-3 rounded-lg bg-white/80 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-display text-lg sm:text-xl text-espresso placeholder:text-espresso-muted/50 transition"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="speechCategory" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                            Order / Genre
+                        </label>
+                        <select 
+                            id="speechCategory" 
+                            class="w-full px-4 py-3 rounded-lg bg-white/80 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-body text-base text-espresso transition"
+                        >
+                            <option value="Proclamation">Royal Proclamation</option>
+                            <option value="Oratory">Grand Oratory</option>
+                            <option value="Manifesto">Philosophical Manifesto</option>
+                            <option value="Reflection">Personal Reflection</option>
+                            <option value="Chronicle">Historical Chronicle</option>
+                            <option value="Verse">Poetic Verse</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="speechAuthor" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                            Orator / Author Signature
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="speechAuthor" 
+                                dir="auto"
+                                value="Jonah Wallace"
+                                placeholder="Your Name or Title"
+                                class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/80 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-body italic text-espresso transition"
+                            >
+                            <i data-lucide="pen-tool" class="w-4 h-4 text-burgundy/70 absolute left-3.5 top-3"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="speechSubtitle" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                            Subtitle or Dispatch Origin (Optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="speechSubtitle" 
+                            dir="auto"
+                            placeholder="e.g., Delivered from the Grand Hall, Winter Session"
+                            class="w-full px-4 py-2.5 rounded-lg bg-white/80 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-body text-espresso placeholder:text-espresso-muted/50 transition"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-parchment-warm border border-b-0 border-gold-antique/60 rounded-t-lg px-3 py-2">
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-cmd="bold" class="format-btn p-2 rounded hover:bg-gold/25 text-espresso transition" title="Bold (Ctrl+B)">
+                                <i data-lucide="bold" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" data-cmd="italic" class="format-btn p-2 rounded hover:bg-gold/25 text-espresso transition" title="Italic (Ctrl+I)">
+                                <i data-lucide="italic" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" data-cmd="underline" class="format-btn p-2 rounded hover:bg-gold/25 text-espresso transition" title="Underline (Ctrl+U)">
+                                <i data-lucide="underline" class="w-4 h-4"></i>
+                            </button>
+                            <span class="h-4 w-px bg-gold-antique/40 mx-1"></span>
+                            <button type="button" id="insertQuoteBtn" class="p-2 rounded hover:bg-gold/25 text-espresso transition flex items-center gap-1 text-xs font-display" title="Insert Royal Quote">
+                                <i data-lucide="quote" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Quote</span>
+                            </button>
+                            <button type="button" id="insertDividerBtn" class="p-2 rounded hover:bg-gold/25 text-espresso transition flex items-center gap-1 text-xs font-display" title="Insert Flourish Divider">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Flourish</span>
+                            </button>
+                        </div>
+
+                        <div class="text-xs text-espresso-muted font-body">
+                            <span id="wordCountBadge">0 words</span> • <span id="readTimeBadge">1 min read</span>
+                        </div>
+                    </div>
+
+                    <div 
+                        id="speechEditor" 
+                        contenteditable="true" 
+                        dir="auto"
+                        role="textbox"
+                        aria-multiline="true"
+                        aria-label="Speech body text"
+                        data-placeholder="Write anything your mind commands — a grand speech, a manifesto, an essay, or a fleeting thought. When you are ready, press 'Seal & Publish Speech' below..."
+                        class="min-h-[200px] max-h-[450px] overflow-y-auto w-full px-5 py-4 rounded-b-lg bg-white/90 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-body text-base sm:text-lg leading-relaxed text-espresso shadow-inner"
+                    ></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-espresso-muted italic">
+                        Open Publishing: Your inscription is immediately sealed and displayed in the public gallery below.
+                    </p>
+                    <button 
+                        type="submit" 
+                        id="publishBtn"
+                        class="w-full sm:w-auto wax-seal-btn text-gold-pale border border-gold/60 px-7 py-3.5 rounded-lg font-display font-bold tracking-wider uppercase text-sm flex items-center justify-center gap-2.5 cursor-pointer"
+                    >
+                        <i data-lucide="stamp" class="w-5 h-5 text-gold"></i>
+                        <span id="publishBtnLabel">Seal &amp; Publish Speech</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SECTION 2: THE ROYAL ARCHIVE (FILTER & SEARCH BAR) -->
+        <section aria-label="Archive Controls" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold/30 pb-5">
+                <div>
+                    <span class="text-xs font-display uppercase tracking-[0.25em] text-gold">The Public Scrolls</span>
+                    <h2 class="font-royal text-2xl sm:text-3xl text-parchment font-bold mt-1">
+                        Published Speaches &amp; Chronicles
+                    </h2>
+                </div>
+
+                <div class="relative w-full md:w-80">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        dir="auto"
+                        placeholder="Search titles, authors, or words..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-burgundy-deep/90 border border-gold/40 text-parchment placeholder:text-parchment-warm/50 focus:border-gold focus:outline-none font-body text-sm"
+                    >
+                    <i data-lucide="search" class="w-4 h-4 text-gold absolute left-3.5 top-3"></i>
+                </div>
+            </div>
+
+            <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
+                <button data-filter="ALL" class="filter-pill active px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider font-bold bg-gold text-burgundy-deep border border-gold transition">
+                    All Scrolls (<span id="totalCountPill">0</span>)
+                </button>
+                <button data-filter="Proclamation" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Proclamations
+                </button>
+                <button data-filter="Oratory" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Grand Oratory
+                </button>
+                <button data-filter="Manifesto" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Manifestos
+                </button>
+                <button data-filter="Reflection" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Reflections
+                </button>
+                <button data-filter="Chronicle" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Chronicles
+                </button>
+                <button data-filter="Verse" class="filter-pill px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-wider bg-burgundy-deep/80 text-parchment-warm border border-gold/30 hover:border-gold transition">
+                    Verse
+                </button>
+            </div>
+
+            <div id="speechesFeed" class="grid grid-cols-1 gap-8">
+                <div class="parchment-sheet victorian-frame rounded-xl p-8 text-center">
+                    <div class="inline-block animate-spin text-burgundy mb-2">
+                        <i data-lucide="compass" class="w-8 h-8"></i>
+                    </div>
+                    <p class="font-display text-burgundy font-semibold">Unrolling the Royal Archives...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Victorian Footer -->
+    <footer class="mt-16 bg-burgundy-deep border-t-2 border-gold/40 py-10 px-4 text-center text-parchment-warm/80">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="text-gold font-royal text-xl">Wallace's Speaches</div>
+            <p class="text-xs sm:text-sm font-body italic max-w-lg mx-auto">
+                Crafted in warm Victorian velvet, antique gold, and parchment. An open chamber for every voice worthy of being heard.
+            </p>
+            <div class="pt-2 text-xs text-gold/60 font-display tracking-widest uppercase">
+                ✦ Veritas • Eloquentia • Memoria ✦
+            </div>
+        </div>
+    </footer>
+
+    <!-- Focused Parchment Reading Modal -->
+    <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+        <div class="parchment-sheet victorian-frame rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 bg-parchment-warm border-b border-gold-antique/50">
+                <span id="modalCategoryBadge" class="px-3 py-1 rounded-full bg-burgundy text-gold-pale text-xs font-display uppercase tracking-wider">
+                    Proclamation
+                </span>
+                <div class="flex items-center gap-2">
+                    <button id="modalCopyBtn" class="p-2 rounded-lg hover:bg-gold/20 text-burgundy transition flex items-center gap-1.5 text-xs font-display font-semibold" title="Copy Speech Text">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Text</span>
+                    </button>
+                    <button id="closeReaderModal" class="p-2 rounded-lg hover:bg-burgundy/10 text-espresso transition" aria-label="Close reader">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 overflow-y-auto space-y-6">
+                <div class="text-center border-b border-gold-antique/40 pb-6">
+                    <h2 id="modalTitle" dir="auto" class="font-display text-2xl sm:text-4xl font-bold text-burgundy leading-tight"></h2>
+                    <p id="modalSubtitle" dir="auto" class="mt-2 font-body italic text-espresso-muted text-base sm:text-lg"></p>
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-display uppercase tracking-wider text-espresso-muted">
+                        <span>By <strong id="modalAuthor" class="text-burgundy"></strong></span>
+                        <span>•</span>
+                        <span id="modalDate"></span>
+                        <span>•</span>
+                        <span id="modalReadTime"></span>
+                    </div>
+                </div>
+
+                <div id="modalBody" dir="auto" class="drop-cap-text font-body text-lg sm:text-xl leading-relaxed text-espresso space-y-4"></div>
+
+                <div class="pt-8 border-t border-gold-antique/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-burgundy text-gold flex items-center justify-center border-2 border-gold shadow">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-espresso-muted font-display">Inscribed By</div>
+                            <div id="modalFooterAuthor" class="font-display font-bold text-burgundy text-base"></div>
+                        </div>
+                    </div>
+
+                    <button id="modalApplaudBtn" class="wax-seal-btn px-5 py-2.5 rounded-lg text-gold-pale border border-gold/50 font-display text-xs uppercase tracking-wider font-bold flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                        <span>Hear, Hear! (<span id="modalApplaudCount">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <div class="parchment-sheet victorian-frame rounded-xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-burgundy/15 text-burgundy mx-auto flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-burgundy">Expunge This Scroll?</h3>
+            <p class="font-body text-sm text-espresso-muted">
+                Are you certain you wish to permanently remove this speech from the royal archive? This decree cannot be undone.
+            </p>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button id="cancelDeleteBtn" class="px-4 py-2 rounded-lg border border-espresso/30 text-espresso font-display text-xs uppercase font-semibold hover:bg-parchment-warm transition">
+                    Preserve Scroll
+                </button>
+                <button id="confirmDeleteBtn" class="px-4 py-2 rounded-lg bg-burgundy text-gold-pale font-display text-xs uppercase font-semibold hover:bg-burgundy-light transition">
+                    Yes, Expunge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Cloud Configuration Modal -->
+    <div id="cloudConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+        <div class="parchment-sheet victorian-frame rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 bg-parchment-warm border-b border-gold-antique/50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cloud" class="w-5 h-5 text-burgundy"></i>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-burgundy">Global Royal Archive — Firebase Setup</h3>
+                </div>
+                <button id="closeCloudConfigBtn" type="button" class="p-2 rounded-lg hover:bg-burgundy/10 text-espresso transition" aria-label="Close configuration">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5">
+                <div class="bg-parchment-warm/90 border border-gold-antique/50 rounded-lg p-4 text-xs sm:text-sm font-body text-espresso space-y-2">
+                    <p class="font-display font-bold text-burgundy uppercase tracking-wider text-xs">Firestore Direct Collection Sync:</p>
+                    <p class="text-espresso-muted">
+                        Pre-configured for <strong>wallace-s-speaches</strong> using collection <strong>speeches</strong>. You can customize the collection name or override config keys below if needed.
+                    </p>
+                </div>
+
+                <div>
+                    <label for="firebaseRoomInput" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                        Firestore Collection Name
+                    </label>
+                    <input
+                        type="text"
+                        id="firebaseRoomInput"
+                        value="speeches"
+                        placeholder="speeches"
+                        class="w-full px-4 py-2.5 rounded-lg bg-white/85 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-body text-sm text-espresso"
+                    >
+                </div>
+
+                <div>
+                    <label for="firebaseConfigTextarea" class="block text-xs font-display uppercase tracking-wider text-burgundy font-bold mb-1.5">
+                        Firebase Configuration (JSON or JS Object)
+                    </label>
+                    <textarea
+                        id="firebaseConfigTextarea"
+                        rows="8"
+                        class="w-full px-4 py-3 rounded-lg bg-white/90 border border-gold-antique/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 font-mono text-xs sm:text-sm text-espresso"
+                    ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gold-antique/40">
+                    <button id="disconnectCloudBtn" type="button" class="px-4 py-2.5 rounded-lg border border-burgundy/30 text-burgundy font-display text-xs uppercase font-semibold hover:bg-burgundy/10 transition">
+                        Use Local Browser Storage Only
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <button id="cancelCloudConfigBtn" type="button" class="px-4 py-2.5 rounded-lg border border-espresso/25 text-espresso font-display text-xs uppercase font-semibold hover:bg-parchment-warm transition">
+                            Cancel
+                        </button>
+                        <button id="saveCloudConfigBtn" type="button" class="wax-seal-btn px-5 py-2.5 rounded-lg text-gold-pale border border-gold/50 font-display text-xs uppercase tracking-wider font-bold flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="radio" class="w-4 h-4 text-gold"></i>
+                            <span>Connect &amp; Sync Live</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Royal Toast Notification -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Logic with Direct Firebase Firestore ('speeches') Real-Time Sync -->
+    <script type="module">
+        import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBWQPvnoqneacswd2CUfAAc0_o3zNZE9aU",
+            authDomain: "wallace-s-speaches.firebaseapp.com",
+            projectId: "wallace-s-speaches",
+            storageBucket: "wallace-s-speaches.firebasestorage.app",
+            messagingSenderId: "455109607679",
+            appId: "1:455109607679:web:952d8fd3e826258e624cca",
+            measurementId: "G-H19ZLN2435"
+        };
+
+        const DEFAULT_COLLECTION_NAME = "speeches";
+
+        const INITIAL_ROYAL_SPEECHES = [
+            {
+                id: 'seed-1',
+                title: "On the Power of the Unfettered Voice",
+                subtitle: "Inaugural Address to the Open Chamber of Wallace's Speaches",
+                category: "Proclamation",
+                author: "Jonah Wallace",
+                bodyHtml: `<p>Ladies, Gentlemen, and Seekers of Truth—let it be known across every hall and horizon that a thought left unspoken is a lantern kept beneath a bushel. We gather here not behind locked gates of privilege, but upon an open parchment where every conviction, every quiet reflection, and every bold proclamation may stand in the light of day.</p><p>History is rarely shaped by silence. It is forged by those who dare to articulate what others merely whisper. Whether you come to declare a grand vision, chronicle the passing of an era, or set down a solitary verse at midnight, let your words carry weight, grace, and unwavering honesty.</p>`,
+                createdAt: Date.now() - 1000 * 60 * 60 * 5,
+                applause: 42,
+                isSeed: true
+            },
+            {
+                id: 'seed-2',
+                title: "A Manifesto for Deliberate Craft in a Hurried Age",
+                subtitle: "Reflections Written by Candlelight",
+                category: "Manifesto",
+                author: "Lady Eleanor Vance",
+                bodyHtml: `<p>The modern world worships haste, mistaking noise for wisdom and speed for progress. Yet the finest architecture, the deepest friendships, and the most enduring speeches are never rushed into existence—they are patient works of devotion.</p><p>To pause, to weigh one's words as a goldsmith weighs sovereign coin, is an act of quiet rebellion. Let us reclaim the dignity of thoughtful discourse and leave behind inscriptions worthy of the parchment upon which they rest.</p>`,
+                createdAt: Date.now() - 1000 * 60 * 60 * 24,
+                applause: 29,
+                isSeed: true
+            }
+        ];
+
+        const LOCAL_STORAGE_SPEECHES_KEY = 'wallaces_speaches_local_v1';
+        const LOCAL_STORAGE_FB_CONFIG_KEY = 'wallaces_speaches_firebase_config_v1';
+        const LOCAL_STORAGE_FB_ROOM_KEY = 'wallaces_speaches_firebase_room_v1';
+
+        let speeches = [];
+        let currentFilter = 'ALL';
+        let searchQuery = '';
+        let activeModalSpeechId = null;
+        let pendingDeleteId = null;
+
+        let fbApp = null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeSpeeches = null;
+        let useFirestore = false;
+        let activeCollectionName = DEFAULT_COLLECTION_NAME;
+
+        const speechForm = document.getElementById('speechForm');
+        const speechTitleInput = document.getElementById('speechTitle');
+        const speechCategoryInput = document.getElementById('speechCategory');
+        const speechAuthorInput = document.getElementById('speechAuthor');
+        const speechSubtitleInput = document.getElementById('speechSubtitle');
+        const speechEditor = document.getElementById('speechEditor');
+        const editingSpeechIdInput = document.getElementById('editingSpeechId');
+        const composerFormTitle = document.getElementById('composerFormTitle');
+        const publishBtnLabel = document.getElementById('publishBtnLabel');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const clearDraftBtn = document.getElementById('clearDraftBtn');
+        const speechesFeed = document.getElementById('speechesFeed');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilters = document.getElementById('categoryFilters');
+        const totalCountPill = document.getElementById('totalCountPill');
+        const wordCountBadge = document.getElementById('wordCountBadge');
+        const readTimeBadge = document.getElementById('readTimeBadge');
+        const archiveStatusText = document.getElementById('archiveStatusText');
+        const statusDot = document.getElementById('statusDot');
+        const bannerTitle = document.getElementById('bannerTitle');
+        const bannerDescription = document.getElementById('bannerDescription');
+        const bannerConfigBtnLabel = document.getElementById('bannerConfigBtnLabel');
+
+        const readerModal = document.getElementById('readerModal');
+        const closeReaderModal = document.getElementById('closeReaderModal');
+        const confirmModal = document.getElementById('confirmModal');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        const cloudConfigModal = document.getElementById('cloudConfigModal');
+        const openCloudConfigBtn = document.getElementById('openCloudConfigBtn');
+        const bannerConfigBtn = document.getElementById('bannerConfigBtn');
+        const closeCloudConfigBtn = document.getElementById('closeCloudConfigBtn');
+        const cancelCloudConfigBtn = document.getElementById('cancelCloudConfigBtn');
+        const saveCloudConfigBtn = document.getElementById('saveCloudConfigBtn');
+        const disconnectCloudBtn = document.getElementById('disconnectCloudBtn');
+        const firebaseConfigTextarea = document.getElementById('firebaseConfigTextarea');
+        const firebaseRoomInput = document.getElementById('firebaseRoomInput');
+
+        firebaseConfigTextarea.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+
+        function refreshIcons() {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const borderClass = type === 'error' ? 'border-red-400 bg-burgundy-deep text-parchment' : 'border-gold bg-burgundy-deep text-gold-pale';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-lg border ${borderClass} shadow-2xl flex items-center gap-2.5 text-sm font-display transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'seal'}" class="w-4 h-4 text-gold shrink-0"></i>
+                <span>${escapeHtml(message)}</span>
+            `;
+            container.appendChild(toast);
+            refreshIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function sanitizeHtml(html) {
+            const allowedTags = ['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'BLOCKQUOTE', 'DIV', 'SPAN', 'HR'];
+            const template = document.createElement('template');
+            template.innerHTML = html;
+
+            const walk = (node) => {
+                const children = Array.from(node.childNodes);
+                children.forEach(child => {
+                    if (child.nodeType === Node.ELEMENT_NODE) {
+                        if (!allowedTags.includes(child.tagName)) {
+                            const textNode = document.createTextNode(child.textContent);
+                            node.replaceChild(textNode, child);
+                        } else {
+                            Array.from(child.attributes).forEach(attr => {
+                                if (attr.name !== 'class' && attr.name !== 'dir') {
+                                    child.removeAttribute(attr.name);
+                                }
+                            });
+                            walk(child);
+                        }
+                    }
+                });
+            };
+            walk(template.content);
+            return template.innerHTML;
+        }
+
+        function detectTextDirection(text) {
+            const clean = (text || '').trim();
+            if (!clean) return 'auto';
+            const rtlRegex = /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/;
+            const ltrRegex = /[A-Za-z]/;
+            const firstRtl = clean.search(rtlRegex);
+            const firstLtr = clean.search(ltrRegex);
+            if (firstRtl !== -1 && (firstLtr === -1 || firstRtl < firstLtr)) {
+                return 'rtl';
+            }
+            if (firstLtr !== -1 && (firstRtl === -1 || firstLtr < firstRtl)) {
+                return 'ltr';
+            }
+            return 'auto';
+        }
+
+        function calculateReadStats(text) {
+            const words = text.trim().split(/\s+/).filter(Boolean).length;
+            const mins = Math.max(1, Math.ceil(words / 200));
+            return { words, mins };
+        }
+
+        function formatRoyalDate(timestamp) {
+            const date = new Date(timestamp || Date.now());
+            return date.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function updateEditorStats() {
+            const plain = stripHtml(speechEditor.innerHTML);
+            const { words, mins } = calculateReadStats(plain);
+            wordCountBadge.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+            readTimeBadge.textContent = `${mins} min read`;
+            speechEditor.setAttribute('dir', detectTextDirection(plain));
+        }
+
+        speechEditor.addEventListener('input', updateEditorStats);
+        speechTitleInput.addEventListener('input', () => {
+            speechTitleInput.setAttribute('dir', detectTextDirection(speechTitleInput.value));
+        });
+
+        document.querySelectorAll('.format-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-cmd');
+                document.execCommand(cmd, false, null);
+                speechEditor.focus();
+            });
+        });
+
+        document.getElementById('insertQuoteBtn').addEventListener('click', () => {
+            speechEditor.focus();
+            document.execCommand('insertHTML', false, '<blockquote class="border-l-4 border-gold pl-4 italic my-3 text-burgundy">“Inscribe thy noble quotation here...”</blockquote><p><br></p>');
+            updateEditorStats();
+        });
+
+        document.getElementById('insertDividerBtn').addEventListener('click', () => {
+            speechEditor.focus();
+            document.execCommand('insertHTML', false, '<div class="text-center text-gold-antique my-3 tracking-widest">✦ ❖ ✦</div><p><br></p>');
+            updateEditorStats();
+        });
+
+        document.getElementById('scrollToComposerBtn').addEventListener('click', () => {
+            document.getElementById('composerSection').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => speechTitleInput.focus(), 400);
+        });
+
+        function resetComposer() {
+            editingSpeechIdInput.value = '';
+            speechTitleInput.value = '';
+            speechSubtitleInput.value = '';
+            speechCategoryInput.value = 'Proclamation';
+            speechEditor.innerHTML = '';
+            composerFormTitle.textContent = 'Compose & Publish Your Speech';
+            publishBtnLabel.textContent = 'Seal & Publish Speech';
+            cancelEditBtn.classList.add('hidden');
+            updateEditorStats();
+        }
+
+        clearDraftBtn.addEventListener('click', () => {
+            speechTitleInput.value = '';
+            speechSubtitleInput.value = '';
+            speechEditor.innerHTML = '';
+            updateEditorStats();
+            showToast('Parchment cleared for a fresh inscription.');
+        });
+
+        cancelEditBtn.addEventListener('click', () => {
+            resetComposer();
+            showToast('Returned to new inscription mode.');
+        });
+
+        function loadLocalSpeeches() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_SPEECHES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not read localStorage speeches:', err);
+            }
+            return [...INITIAL_ROYAL_SPEECHES];
+        }
+
+        function saveLocalSpeeches(list) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_SPEECHES_KEY, JSON.stringify(list));
+            } catch (err) {
+                console.warn('Could not save localStorage speeches:', err);
+            }
+        }
+
+        function parseFirebaseConfigInput(rawText) {
+            const trimmed = (rawText || '').trim();
+            if (!trimmed) return null;
+
+            try {
+                return JSON.parse(trimmed);
+            } catch (_) {
+                const withoutVar = trimmed
+                    .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+                    .replace(/;\s*$/, '');
+                const jsonish = withoutVar
+                    .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+                    .replace(/'/g, '"')
+                    .replace(/,\s*([}\]])/g, '$1');
+                return JSON.parse(jsonish);
+            }
+        }
+
+        function updateConnectionUI(connected, projectId = DEFAULT_FIREBASE_CONFIG.projectId) {
+            if (connected) {
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                archiveStatusText.textContent = `Live Global Sync (${projectId})`;
+                bannerTitle.textContent = `Global Royal Archive Connected — Live Across All Devices (${activeCollectionName})`;
+                bannerDescription.textContent = 'Speeches are saved directly to Firestore and synchronized in real time for all visitors.';
+                bannerConfigBtnLabel.textContent = 'Sync Settings';
+            } else {
+                statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                archiveStatusText.textContent = 'Local Browser Mode • Ready to Publish';
+                bannerTitle.textContent = 'Currently Saving Locally on This Browser';
+                bannerDescription.textContent = 'Local fallback mode is active. Reconnect Firebase anytime to sync speeches globally.';
+                bannerConfigBtnLabel.textContent = 'Configure Firebase';
+            }
+        }
+
+        function fallbackToLocalMode(reasonMessage = '') {
+            if (typeof unsubscribeSpeeches === 'function') {
+                unsubscribeSpeeches();
+                unsubscribeSpeeches = null;
+            }
+            useFirestore = false;
+            currentUser = null;
+            db = null;
+            auth = null;
+            speeches = loadLocalSpeeches();
+            updateConnectionUI(false);
+            renderSpeeches();
+            if (reasonMessage) {
+                showToast(reasonMessage, 'error');
+            }
+        }
+
+        async function connectFirebase(configObj = DEFAULT_FIREBASE_CONFIG, roomName = DEFAULT_COLLECTION_NAME) {
+            if (!configObj || !configObj.apiKey || !configObj.projectId) {
+                throw new Error('Firebase config must include at least apiKey and projectId.');
+            }
+
+            if (typeof unsubscribeSpeeches === 'function') {
+                unsubscribeSpeeches();
+                unsubscribeSpeeches = null;
+            }
+
+            for (const existingApp of getApps()) {
+                await deleteApp(existingApp);
+            }
+
+            fbApp = initializeApp(configObj);
+            auth = getAuth(fbApp);
+            db = getFirestore(fbApp);
+            activeCollectionName = (roomName || DEFAULT_COLLECTION_NAME).trim().replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_COLLECTION_NAME;
+
+            try {
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
+            } catch (_) {
+                currentUser = auth.currentUser || { uid: 'public-guest' };
+            }
+
+            useFirestore = true;
+            updateConnectionUI(true, configObj.projectId);
+            subscribeToPublicSpeeches();
+        }
+
+        function subscribeToPublicSpeeches() {
+            if (!useFirestore || !db) return;
+
+            const speechesCol = collection(db, activeCollectionName);
+
+            unsubscribeSpeeches = onSnapshot(speechesCol, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    fetched.push({ id: docSnap.id, ...docSnap.data() });
+                });
+
+                fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                speeches = fetched.length > 0 ? fetched : [...INITIAL_ROYAL_SPEECHES];
+                renderSpeeches();
+
+                if (activeModalSpeechId) {
+                    const updated = speeches.find(s => s.id === activeModalSpeechId);
+                    if (updated) {
+                        document.getElementById('modalApplaudCount').textContent = updated.applause || 0;
+                    }
+                }
+            }, (error) => {
+                console.warn('Firestore snapshot notice:', error);
+                fallbackToLocalMode('Could not read Firestore collection. Check rules or connection.');
+            });
+        }
+
+        async function initArchiveStorage() {
+            speeches = loadLocalSpeeches();
+            renderSpeeches();
+
+            let initialConfig = DEFAULT_FIREBASE_CONFIG;
+            let initialRoom = DEFAULT_COLLECTION_NAME;
+
+            try {
+                const savedRoom = localStorage.getItem(LOCAL_STORAGE_FB_ROOM_KEY);
+                if (savedRoom) {
+                    initialRoom = savedRoom;
+                    firebaseRoomInput.value = savedRoom;
+                }
+                const savedConfigRaw = localStorage.getItem(LOCAL_STORAGE_FB_CONFIG_KEY);
+                if (savedConfigRaw) {
+                    firebaseConfigTextarea.value = savedConfigRaw;
+                    const parsed = parseFirebaseConfigInput(savedConfigRaw);
+                    if (parsed && parsed.apiKey && parsed.projectId) {
+                        initialConfig = parsed;
+                    }
+                }
+            } catch (err) {
+                console.warn('Saved Firebase preferences fallback:', err);
+            }
+
+            try {
+                await connectFirebase(initialConfig, initialRoom);
+            } catch (err) {
+                console.warn('Initial Firebase connection error:', err);
+                fallbackToLocalMode('Using local storage until Firebase connects.');
+            }
+        }
+
+        function openCloudModal() {
+            cloudConfigModal.classList.remove('hidden');
+            cloudConfigModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCloudModal() {
+            cloudConfigModal.classList.add('hidden');
+            cloudConfigModal.classList.remove('flex');
+            if (readerModal.classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        openCloudConfigBtn.addEventListener('click', openCloudModal);
+        bannerConfigBtn.addEventListener('click', openCloudModal);
+        closeCloudConfigBtn.addEventListener('click', closeCloudModal);
+        cancelCloudConfigBtn.addEventListener('click', closeCloudModal);
+
+        cloudConfigModal.addEventListener('click', (e) => {
+            if (e.target === cloudConfigModal) closeCloudModal();
+        });
+
+        saveCloudConfigBtn.addEventListener('click', async () => {
+            const rawConfig = firebaseConfigTextarea.value.trim();
+            const roomName = firebaseRoomInput.value.trim() || DEFAULT_COLLECTION_NAME;
+
+            if (!rawConfig) {
+                showToast('Please paste your Firebase configuration first.', 'error');
+                return;
+            }
+
+            try {
+                const parsed = parseFirebaseConfigInput(rawConfig);
+                localStorage.setItem(LOCAL_STORAGE_FB_CONFIG_KEY, rawConfig);
+                localStorage.setItem(LOCAL_STORAGE_FB_ROOM_KEY, roomName);
+                await connectFirebase(parsed, roomName);
+                closeCloudModal();
+                showToast('Connected to Firebase! Speeches now sync globally.');
+            } catch (err) {
+                console.error('Firebase config error:', err);
+                showToast('Invalid Firebase configuration format. Check your keys and try again.', 'error');
+            }
+        });
+
+        disconnectCloudBtn.addEventListener('click', () => {
+            localStorage.removeItem(LOCAL_STORAGE_FB_CONFIG_KEY);
+            fallbackToLocalMode();
+            closeCloudModal();
+            showToast('Switched to local browser storage.');
+        });
+
+        speechForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = speechTitleInput.value.trim();
+            const category = speechCategoryInput.value;
+            const author = speechAuthorInput.value.trim() || 'Jonah Wallace';
+            const subtitle = speechSubtitleInput.value.trim();
+            const rawHtml = speechEditor.innerHTML.trim();
+            const plainText = stripHtml(rawHtml).trim();
+
+            if (!title) {
+                showToast('Please bestow a title upon your speech.', 'error');
+                speechTitleInput.focus();
+                return;
+            }
+
+            if (!plainText) {
+                showToast('The parchment body cannot be empty.', 'error');
+                speechEditor.focus();
+                return;
+            }
+
+            let formattedBody = sanitizeHtml(rawHtml);
+            if (!formattedBody.includes('<p>') && !formattedBody.includes('<div>')) {
+                formattedBody = plainText
+                    .split(/\n+/)
+                    .map(line => `<p>${escapeHtml(line)}</p>`)
+                    .join('');
+            }
+
+            const editId = editingSpeechIdInput.value;
+            const publishBtn = document.getElementById('publishBtn');
+            publishBtn.disabled = true;
+            publishBtnLabel.textContent = editId ? 'Updating Scroll...' : 'Sealing Scroll...';
+
+            try {
+                if (useFirestore && db) {
+                    const speechesCol = collection(db, activeCollectionName);
+
+                    if (editId && !editId.startsWith('seed-')) {
+                        const docRef = doc(db, activeCollectionName, editId);
+                        await updateDoc(docRef, {
+                            title,
+                            subtitle,
+                            category,
+                            author,
+                            bodyHtml: formattedBody,
+                            updatedAt: Date.now()
+                        });
+                        showToast('Your amended speech has been synced to Firestore.');
+                    } else {
+                        await addDoc(speechesCol, {
+                            title,
+                            subtitle,
+                            category,
+                            author,
+                            bodyHtml: formattedBody,
+                            createdAt: Date.now(),
+                            applause: 1,
+                            authorUid: currentUser?.uid || 'anonymous'
+                        });
+                        showToast('Proclamation sealed and published live to Firestore!');
+                    }
+                } else {
+                    if (editId) {
+                        const idx = speeches.findIndex(s => s.id === editId);
+                        if (idx !== -1) {
+                            speeches[idx] = {
+                                ...speeches[idx],
+                                title,
+                                subtitle,
+                                category,
+                                author,
+                                bodyHtml: formattedBody,
+                                isSeed: false
+                            };
+                        }
+                        showToast('Your amended speech has been saved locally.');
+                    } else {
+                        speeches.unshift({
+                            id: 'speech-' + Date.now(),
+                            title,
+                            subtitle,
+                            category,
+                            author,
+                            bodyHtml: formattedBody,
+                            createdAt: Date.now(),
+                            applause: 1
+                        });
+                        showToast('Proclamation sealed and saved to your browser!');
+                    }
+                    saveLocalSpeeches(speeches);
+                    renderSpeeches();
+                }
+
+                resetComposer();
+                document.getElementById('speechesFeed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (err) {
+                console.error('Publish error:', err);
+                showToast('Could not seal the scroll. Check Firestore rules or connection.', 'error');
+            } finally {
+                publishBtn.disabled = false;
+                publishBtnLabel.textContent = 'Seal & Publish Speech';
+            }
+        });
+
+        function renderSpeeches() {
+            totalCountPill.textContent = speeches.length;
+
+            const filtered = speeches.filter(speech => {
+                const matchesCategory = currentFilter === 'ALL' || speech.category === currentFilter;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q ||
+                    (speech.title && speech.title.toLowerCase().includes(q)) ||
+                    (speech.author && speech.author.toLowerCase().includes(q)) ||
+                    (speech.subtitle && speech.subtitle.toLowerCase().includes(q)) ||
+                    stripHtml(speech.bodyHtml || '').toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                speechesFeed.innerHTML = `
+                    <div class="parchment-sheet victorian-frame rounded-xl p-10 text-center space-y-3">
+                        <i data-lucide="scroll" class="w-10 h-10 text-burgundy/60 mx-auto"></i>
+                        <h3 class="font-display text-xl font-bold text-burgundy">No Scrolls Match Your Inquiry</h3>
+                        <p class="font-body text-espresso-muted max-w-md mx-auto">
+                            The chamber holds no entries under this filter yet. Adjust your search or ascend to the desk above to inscribe the first one.
+                        </p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            speechesFeed.innerHTML = filtered.map((speech) => {
+                const plainText = stripHtml(speech.bodyHtml || '');
+                const { mins } = calculateReadStats(plainText);
+                const formattedDate = formatRoyalDate(speech.createdAt);
+                const titleDir = detectTextDirection(speech.title);
+                const bodyDir = detectTextDirection(plainText);
+
+                return `
+                    <article class="unfurl-card parchment-sheet victorian-frame rounded-xl p-6 sm:p-9 shadow-xl transition hover:shadow-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-antique/40 pb-4 mb-5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full bg-burgundy text-gold-pale text-xs font-display uppercase tracking-wider font-semibold shadow-xs">
+                                    ${escapeHtml(speech.category || 'Oratory')}
+                                </span>
+                                <span class="text-xs font-display text-espresso-muted uppercase tracking-wider">
+                                    ${formattedDate}
+                                </span>
+                                <span class="text-gold-dark">•</span>
+                                <span class="text-xs font-body italic text-espresso-muted">
+                                    ${mins} min read
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" data-action="read" data-id="${speech.id}" class="px-3 py-1.5 rounded-lg bg-burgundy/10 hover:bg-burgundy hover:text-gold-pale text-burgundy text-xs font-display font-semibold transition flex items-center gap-1.5" title="Open Full Parchment Reader">
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                    <span>Read Scroll</span>
+                                </button>
+                                <button type="button" data-action="edit" data-id="${speech.id}" class="p-2 rounded-lg hover:bg-gold/25 text-espresso-muted hover:text-burgundy transition" title="Amend Speech">
+                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" data-action="delete" data-id="${speech.id}" class="p-2 rounded-lg hover:bg-red-900/15 text-espresso-muted hover:text-red-800 transition" title="Expunge Speech">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h3 dir="${titleDir}" data-action="read" data-id="${speech.id}" class="cursor-pointer font-display text-2xl sm:text-3xl font-bold text-burgundy hover:text-burgundy-light transition leading-snug">
+                                ${escapeHtml(speech.title)}
+                            </h3>
+                            ${speech.subtitle ? `<p dir="${detectTextDirection(speech.subtitle)}" class="mt-1.5 font-body italic text-espresso-muted text-base">${escapeHtml(speech.subtitle)}</p>` : ''}
+                        </div>
+
+                        <div dir="${bodyDir}" class="drop-cap-text font-body text-base sm:text-lg leading-relaxed text-espresso space-y-4">
+                            ${speech.bodyHtml}
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-gold-antique/40 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-burgundy-deep text-gold flex items-center justify-center border border-gold shadow-inner font-royal font-bold text-sm">
+                                    ${escapeHtml((speech.author || 'W').charAt(0).toUpperCase())}
+                                </div>
+                                <div>
+                                    <div class="text-[11px] font-display uppercase tracking-widest text-espresso-muted">Delivered By</div>
+                                    <div dir="${detectTextDirection(speech.author)}" class="font-display font-bold text-burgundy text-sm sm:text-base">${escapeHtml(speech.author || 'Jonah Wallace')}</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" data-action="copy" data-id="${speech.id}" class="px-3.5 py-2 rounded-lg border border-gold-antique/60 hover:bg-parchment-warm text-espresso text-xs font-display font-semibold transition flex items-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 text-burgundy"></i>
+                                    <span>Copy</span>
+                                </button>
+
+                                <button type="button" data-action="applaud" data-id="${speech.id}" class="wax-seal-btn px-4 py-2 rounded-lg text-gold-pale border border-gold/50 text-xs font-display font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                                    <span>Hear, Hear! (${speech.applause || 0})</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        speechesFeed.addEventListener('click', async (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+
+            const action = target.getAttribute('data-action');
+            const id = target.getAttribute('data-id');
+            const speech = speeches.find(s => s.id === id);
+            if (!speech) return;
+
+            if (action === 'read') {
+                openReaderModal(speech);
+            } else if (action === 'applaud') {
+                await handleApplaud(speech);
+            } else if (action === 'copy') {
+                copySpeechText(speech);
+            } else if (action === 'edit') {
+                startEditingSpeech(speech);
+            } else if (action === 'delete') {
+                pendingDeleteId = id;
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+            }
+        });
+
+        async function handleApplaud(speech) {
+            if (useFirestore && db && !speech.isSeed) {
+                try {
+                    const docRef = doc(db, activeCollectionName, speech.id);
+                    await updateDoc(docRef, {
+                        applause: increment(1)
+                    });
+                    showToast('Your royal acclaim has been synced!');
+                } catch (err) {
+                    console.error('Applause error:', err);
+                }
+            } else {
+                speech.applause = (speech.applause || 0) + 1;
+                saveLocalSpeeches(speeches);
+                renderSpeeches();
+                if (activeModalSpeechId === speech.id) {
+                    document.getElementById('modalApplaudCount').textContent = speech.applause;
+                }
+                showToast('Hear, Hear! Acclaim added to the scroll.');
+            }
+        }
+
+        function copySpeechText(speech) {
+            const formatted = `${speech.title}\nBy ${speech.author || 'Jonah Wallace'}\n\n${stripHtml(speech.bodyHtml)}`;
+            const textarea = document.createElement('textarea');
+            textarea.value = formatted;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Speech copied to your clipboard.');
+            } catch (err) {
+                showToast('Unable to copy text.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function startEditingSpeech(speech) {
+            editingSpeechIdInput.value = speech.id;
+            speechTitleInput.value = speech.title || '';
+            speechSubtitleInput.value = speech.subtitle || '';
+            speechCategoryInput.value = speech.category || 'Proclamation';
+            speechAuthorInput.value = speech.author || 'Jonah Wallace';
+            speechEditor.innerHTML = speech.bodyHtml || '';
+
+            composerFormTitle.textContent = 'Amending Inscribed Speech';
+            publishBtnLabel.textContent = 'Save Amended Scroll';
+            cancelEditBtn.classList.remove('hidden');
+            updateEditorStats();
+
+            document.getElementById('composerSection').scrollIntoView({ behavior: 'smooth' });
+            showToast('Loaded scroll onto the desk for amendment.');
+        }
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeleteId) return;
+            const idToDelete = pendingDeleteId;
+            pendingDeleteId = null;
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+
+            if (useFirestore && db && !idToDelete.startsWith('seed-')) {
+                try {
+                    const docRef = doc(db, activeCollectionName, idToDelete);
+                    await deleteDoc(docRef);
+                    showToast('The scroll has been expunged from Firestore.');
+                } catch (err) {
+                    console.error('Delete error:', err);
+                    showToast('Could not remove scroll.', 'error');
+                }
+            } else {
+                speeches = speeches.filter(s => s.id !== idToDelete);
+                saveLocalSpeeches(speeches);
+                renderSpeeches();
+                showToast('The scroll has been expunged.');
+            }
+        });
+
+        function openReaderModal(speech) {
+            activeModalSpeechId = speech.id;
+            const plain = stripHtml(speech.bodyHtml || '');
+            const { mins } = calculateReadStats(plain);
+
+            document.getElementById('modalCategoryBadge').textContent = speech.category || 'Oratory';
+            const titleEl = document.getElementById('modalTitle');
+            titleEl.textContent = speech.title;
+            titleEl.setAttribute('dir', detectTextDirection(speech.title));
+
+            const subEl = document.getElementById('modalSubtitle');
+            if (speech.subtitle) {
+                subEl.textContent = speech.subtitle;
+                subEl.setAttribute('dir', detectTextDirection(speech.subtitle));
+                subEl.classList.remove('hidden');
+            } else {
+                subEl.classList.add('hidden');
+            }
+
+            document.getElementById('modalAuthor').textContent = speech.author || 'Jonah Wallace';
+            document.getElementById('modalFooterAuthor').textContent = speech.author || 'Jonah Wallace';
+            document.getElementById('modalDate').textContent = formatRoyalDate(speech.createdAt);
+            document.getElementById('modalReadTime').textContent = `${mins} min read`;
+
+            const bodyEl = document.getElementById('modalBody');
+            bodyEl.innerHTML = speech.bodyHtml;
+            bodyEl.setAttribute('dir', detectTextDirection(plain));
+
+            document.getElementById('modalApplaudCount').textContent = speech.applause || 0;
+
+            readerModal.classList.remove('hidden');
+            readerModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            activeModalSpeechId = null;
+            readerModal.classList.add('hidden');
+            readerModal.classList.remove('flex');
+            if (cloudConfigModal.classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        closeReaderModal.addEventListener('click', closeModal);
+        readerModal.addEventListener('click', (e) => {
+            if (e.target === readerModal) closeModal();
+        });
+
+        document.getElementById('modalCopyBtn').addEventListener('click', () => {
+            const speech = speeches.find(s => s.id === activeModalSpeechId);
+            if (speech) copySpeechText(speech);
+        });
+
+        document.getElementById('modalApplaudBtn').addEventListener('click', () => {
+            const speech = speeches.find(s => s.id === activeModalSpeechId);
+            if (speech) handleApplaud(speech);
+        });
+
+        categoryFilters.addEventListener('click', (e) => {
+            const pill = e.target.closest('.filter-pill');
+            if (!pill) return;
+
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-burgundy-deep', 'font-bold');
+                btn.classList.add('bg-burgundy-deep/80', 'text-parchment-warm');
+            });
+
+            pill.classList.remove('bg-burgundy-deep/80', 'text-parchment-warm');
+            pill.classList.add('bg-gold', 'text-burgundy-deep', 'font-bold');
+
+            currentFilter = pill.getAttribute('data-filter');
+            renderSpeeches();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderSpeeches();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeCloudModal();
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshIcons();
+            updateEditorStats();
+            initArchiveStorage();
+        });
+    </script>
+</body>
+</html>
